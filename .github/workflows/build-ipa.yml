@@ -1,0 +1,56 @@
+name: Build CarlitoR36S IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project CarlitoR36S.xcodeproj \
+            -scheme CarlitoR36S \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package CarlitoR36S.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CarlitoR36S.app Payload/
+          zip -r CarlitoR36S.ipa Payload
+          ls -lh CarlitoR36S.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarlitoR36S-ipa
+          path: CarlitoR36S.ipa
+
+      - name: Publish Release v1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0 CarlitoR36S.ipa \
+            --title "Carlito R36S v1.0 (.ipa for iPhone 16)" \
+            --notes "Unsigned iOS 16+ SwiftUI app (.ipa) for iPhone 16 to control and monitor your R36S Ubuntu handheld and A520F NetHunter server. Sideload with AltStore, SideStore, or Sideloadly." \
+          || gh release upload v1.0 CarlitoR36S.ipa --clobber
