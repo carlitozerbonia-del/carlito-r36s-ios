@@ -46,11 +46,11 @@ jobs:
           name: CarlitoR36S-ipa
           path: CarlitoR36S.ipa
 
-      - name: Publish Release v1.0
+      - name: Publish Release v1.1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v1.0 CarlitoR36S.ipa \
-            --title "Carlito R36S v1.0 (.ipa for iPhone 16)" \
-            --notes "Unsigned iOS 16+ SwiftUI app (.ipa) for iPhone 16 to control and monitor your R36S Ubuntu handheld and A520F NetHunter server. Sideload with AltStore, SideStore, or Sideloadly." \
-          || gh release upload v1.0 CarlitoR36S.ipa --clobber
+          gh release create v1.1 CarlitoR36S.ipa \
+            --title "Carlito R36S v1.1 (.ipa with App Icon + Auto-Find Wi-Fi)" \
+            --notes "Unsigned iOS 16+ SwiftUI app (.ipa) for iPhone 16 with custom neon R36S app icon, Wi-Fi Auto-Find scanner, Setup Code shortcut, Live Screen, Micro AI, and A5 NetHunter Control Panel. Sideload with Sideloadly." \
+          || gh release upload v1.1 CarlitoR36S.ipa --clobber
