@@ -1,0 +1,26 @@
+name: CarlitoR36S
+options:
+  bundleIdPrefix: com.carlito
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  CarlitoR36S:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Carlito R36S
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Carlito R36S connects to your R36S handheld and A520F over local Wi-Fi.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
