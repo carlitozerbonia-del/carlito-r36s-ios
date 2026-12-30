@@ -13,8 +13,8 @@ struct ServerEntry: Identifiable, Hashable {
 }
 
 struct ContentView: View {
-    @AppStorage("r36s_ip") private var r36sIP = "10.100.11.213"
-    @AppStorage("a5_ip") private var a5IP = "10.100.11.155"
+    @AppStorage("r36s_ip") private var r36sIP = "192.168.1.100"
+    @AppStorage("a5_ip") private var a5IP = "192.168.1.101"
 
     @State private var selectedTab = 0
     @State private var selectedServerID = "web"
